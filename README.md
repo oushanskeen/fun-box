@@ -90,3 +90,5 @@ and output svg is rendered.
     ...
     <FunBoxChart svg={svg} />
 ```
+
+Visit the [devlog](./fun-box-docs//devlog/) for the dev and retro notes.
