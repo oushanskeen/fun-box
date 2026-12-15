@@ -1,6 +1,6 @@
 # fun-box
 
-Ensures the function's architecture is rendered.
+ensures the function's architecture is rendered.
 
 ![](./fun-box-docs/image1.png)
 
@@ -13,7 +13,6 @@ And each node is explorable.
 E.g. for a
 
 given the requirement 'test function follows the function graph rules' is followed, and
-
 
 ```js
 
@@ -29,7 +28,6 @@ given the requirement 'test function follows the function graph rules' is follow
 ```
 
 given a render function for the function graph, and
-
 
 ```js
 
@@ -75,16 +73,14 @@ given a render function for the function graph, and
     }
 ```
 
-given the input functions follow the contract,
+given the input functions follow the contract, 
 
 and output svg is rendered.
 
 ```js
     const [svg, setSvg] ...
     ...
-    const pipe = renderGraphFor_function(
-        testInputFunction()
-    )
+    const pipe = renderGraphFor_function(testInputFunction())
     const resultRender = await pipe.output_graph_v()
     setSvg(resultRender)
     ...
