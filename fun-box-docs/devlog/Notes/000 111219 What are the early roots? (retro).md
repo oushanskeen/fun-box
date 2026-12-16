@@ -1,4 +1,4 @@
-[[001 071025 (retro)]]
+[[001 071025 What was the justification for the tool? (retro)]]
 
 >This was one of the first attempts to create a completely self-investigated cs code puzzle solution. Having no engineering or cs degree, but coming from a whole family of engineers and having already gained about 10 years of experience in manufacturing and design problem-solving, spending time on something like this has been very healing, helping me channel my brain capacity into something both "engineerily imho beautiful" and potentially helpful for yet-to-be-discovered objectives.
   No prior leetcode experience, zero refactoring, pure discovery of the love to the functions. 

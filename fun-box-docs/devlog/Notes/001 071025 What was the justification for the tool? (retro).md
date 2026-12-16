@@ -1,4 +1,4 @@
-[[002 181126 (retro)]]
+[[002 181126 The recent paper sketches. (retro)]]
 
 >Up until now, I've been using this approach as widely as possible when building complex functions, but I somehow needed a clearer justification for its "outside" usage. 
 
