@@ -1,8 +1,7 @@
-import {appendNodeDetails} from "./appendNodeDetails"
+import { appendNodeDetails } from "./appendNodeDetails"
 import * as d3 from "d3";
 import { contract } from "../quality/contract";
 
-// const location = "http://localhost/";
 const invalidation = new Promise((resolve) => setTimeout(resolve, 100));
 
 export const funBoxRender = (fGraph, f) => async (log) => {
@@ -96,11 +95,7 @@ export const funBoxRender = (fGraph, f) => async (log) => {
             "style",
             "max-width: 100%; height: auto; font: 12px sans-serif;"
         )
-        // .style("background-color", "#e5e5e5")
         .style("background-color", "#101010")
-
-    // console.log("SVG:", svg.node());
-    // console.log("[...] svg: ", svg)
 
     svg.append("defs").selectAll("marker")
         .data(types)
@@ -115,8 +110,6 @@ export const funBoxRender = (fGraph, f) => async (log) => {
         .append("path")
         .attr("fill", "grey")
         .attr("d", "M0,-5L10,0L0,5")
-
-    // console.log("[funBoxRender] links: ", links)
 
     const defs = svg.append("defs");
 
@@ -138,13 +131,6 @@ export const funBoxRender = (fGraph, f) => async (log) => {
         .data(links)
         .join("path")
         .attr("stroke", "grey")
-        // .attr("marker-end", d => `url(#arrow-${d.type})`);
-        // .attr("marker-end", d => {
-        //     console.log("D: ", d)
-        //     // return `url(${new URL(`#arrow-${d.type}`)})`
-        // }
-        
-        // );
         .attr("marker-end", "url(#arrow)");
 
     const node = svg.append("g")
@@ -161,9 +147,6 @@ export const funBoxRender = (fGraph, f) => async (log) => {
             log("[renderGraphFor_function] this: ", this)
 
             if (d.id.includes("_f")) {
-                // console.log("[renderGraphFor_function] f[d.id](): ", f[d.id]())
-                // console.log("[renderGraphFor_function] typeof f[d.id](): ", typeof f[d.id]())
-                // console.log("[renderGraphFor_function] typeof Object.getPrototypeOf(f[d.id]()): ", Object.getPrototypeOf(f[d.id]()))
 
                 const container = d3.select(this);
 
@@ -253,7 +236,6 @@ export const funBoxRender = (fGraph, f) => async (log) => {
                 log("fid value is ", fid.value)
                 return !fid.value ? "lightgrey" : fid.value == "🟢" ? "lightgreen" : "red"
             }
-            // }
         })
 
     node.append("text")
@@ -263,8 +245,6 @@ export const funBoxRender = (fGraph, f) => async (log) => {
         .attr("fill", "darkGrey")
         .style("color", "grey")
         .clone(true).lower()
-    // .attr("stroke", "white")
-    // .attr("stroke-width", 3);
 
     simulation.on("tick", () => {
         link.attr("d", linkArc);
@@ -273,8 +253,6 @@ export const funBoxRender = (fGraph, f) => async (log) => {
 
     invalidation.then(() => simulation.stop());
 
-    // return Object.assign(svg.node(), { scales: { color } });
-    // return {
     const result = {
         node: () => svg.node(),
         simulation,
@@ -292,8 +270,6 @@ export const funBoxRender = (fGraph, f) => async (log) => {
         result,
         "{ node, simulation, nodes, links }"
     );
-
-    // console.log("[funBoxRender] result: ", result)
 
     return result;
 }

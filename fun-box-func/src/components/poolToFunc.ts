@@ -10,8 +10,6 @@ export const poolToFunc = (pool) => (log) => {
         "Object"
     );
 
-    log("[poolToFunc] DEBUG010826T0956 pool:", pool);
-
     const result = Object.entries(pool).map(([k, fn]) => k + ":" + fn.toString());
 
     c.assert(

@@ -33,18 +33,15 @@ export function appendNodeDetails(container, text, title = "") {
         .style("border-radius", "4px")
         .style("box-sizing", "border-box");
 
-    // Toolbar
     const toolbar = details.append("xhtml:div")
         .style("display", "flex")
         .style("justify-content", "space-between")
         .style("align-items", "center")
         .style("padding", "4px")
         .style("background", "#eee")
-        // .style("background", "grey")
         .style("color", "#333333")
         .style("border-bottom", "1px solid #ccc");
 
-    // Title
     toolbar.append("xhtml:span")
         .style("font-size", "11px")
         .style("font-weight", "bold")
@@ -53,13 +50,11 @@ export function appendNodeDetails(container, text, title = "") {
         .style("white-space", "nowrap")
         .text(title);
 
-    // Right-side buttons
     const actions = toolbar.append("xhtml:div")
         .style("display", "flex")
         .style("align-items", "center")
         .style("gap", "2px");
 
-    // Copy button
     actions.append("xhtml:button")
         .text("📋")
         .attr("title", "Copy")
@@ -85,7 +80,6 @@ export function appendNodeDetails(container, text, title = "") {
             }
         });
 
-    // Close button
     actions.append("xhtml:button")
         .text("❌")
         .attr("title", "Close")
@@ -94,18 +88,6 @@ export function appendNodeDetails(container, text, title = "") {
             event.stopPropagation();
             details.remove();
         });
-
-    // Content
-    // details.append("xhtml:pre")
-    //     .style("margin", "0")
-    //     .style("padding", "6px")
-    //     .style("flex", "1")
-    //     .style("overflow", "auto")
-    //     .style("font-size", "10px")
-    //     .style("white-space", "pre-wrap")
-    //     .style("word-break", "break-word")
-    //     .style("background","grey")
-    //     .text(text);
 
     details.append("xhtml:pre")
         .style("margin", "0")

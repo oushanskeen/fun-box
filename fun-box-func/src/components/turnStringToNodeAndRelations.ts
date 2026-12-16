@@ -11,7 +11,6 @@ export const turnStringToNodeAndRelations = (xs) => (log) => {
     );
 
     const out = []
-    log("[turnStringToNodeAndRelations_f] DEBUG010826T0956 xs:", xs)
 
     for (const x of xs) {
         c.require(
@@ -21,9 +20,7 @@ export const turnStringToNodeAndRelations = (xs) => (log) => {
             "string"
         );
         const body = x.replace(/^(?:\([^)]*\)|\w+)\s*=>\s*/, "")
-        log("[turnStringToNodeAndRelations_f] DEBUG010826T0956 xs:" + xs)
         const data = [...x.matchAll(/\w+/gm)].map(e => e[0])
-        log("[turnStringToNodeAndRelations_f] DEBUG010826T0956 data: " + data)
         out.push({ source: data[1], target: data[0] })
         for (const d of data.slice(2)) {
             if (d.includes("_") || data[1].includes("_")) {
